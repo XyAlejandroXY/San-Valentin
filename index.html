@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>San Valentín 💘</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            background-color: pink;
+            background-image: url("pareja.jpg");
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            background: rgba(255, 182, 193, 0.85);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #b30059;
+        }
+
+        button {
+            padding: 15px 25px;
+            font-size: 18px;
+            margin: 10px;
+            cursor: pointer;
+            border-radius: 10px;
+            border: none;
+        }
+
+        #yesBtn {
+            background-color: #ff4d88;
+            color: white;
+        }
+
+        #noBtn {
+            background-color: gray;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>¿Quieres ser mi San Valentín mi niña preciosa? 💕</h1>
+    <button id="yesBtn">Sí 💖</button>
+    <button id="noBtn">No 😢</button>
+</div>
+
+<script>
+    let count = 0;
+    const noTexts = [
+        "¿Estás segura?",
+        "Piénsalo bien 😢",
+        "No seas mala 💔",
+        "Me harías muy triste 😭",
+        "Última oportunidad 🥺"
+    ];
+
+    document.getElementById("noBtn").onclick = function () {
+        if (count < noTexts.length) {
+            this.innerText = noTexts[count];
+        }
+        this.style.transform = `scale(${1 - count * 0.1})`;
+        document.getElementById("yesBtn").style.transform = `scale(${1 + count * 0.2})`;
+        count++;
+    };
+
+    document.getElementById("yesBtn").onclick = function () {
+        document.body.style.backgroundImage = "url('rodillas.png')";
+        document.body.innerHTML = "<h1 style='color:#b30059;text-align:center;'>Yo sabía que dirías que sí mi amor 💘</h1>";
+    };
+</script>
+
+</body>
+</html>
+
